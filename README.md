@@ -28,7 +28,6 @@ I built the whole platform from scratch and launched it in production, from arch
 | | |
 |---|---|
 | **Role** | Sole developer |
-| **Timeline** | Oct 2026 to Dec 2026 |
 | **Status** | Live at [motorversity.co.in](https://motorversity.co.in) |
 | **Stack** | Django 5, Django REST Framework, React 19, Tailwind CSS 4, PostgreSQL, Razorpay, MSG91, AWS Lightsail |
 
@@ -63,7 +62,7 @@ One platform on AWS Lightsail in Mumbai, with separate staging and production en
 |---|---|
 | **Edge** | Nginx with HTTPS (Let's Encrypt), rate limits, security headers and fail2ban |
 | **Front end** | React 19, built with Vite, styled with Tailwind CSS 4, routed with React Router, served as static files |
-| **Back end** | Django 5 and Django REST Framework on Gunicorn, with passwordless OTP login (JWT) and role-based access across five roles: student, instructor, counselor, sales and admin |
+| **Back end** | Django 5 and Django REST Framework on Gunicorn, with passwordless OTP login (JWT), student-only course access, and staff access through Django Admin permission groups |
 | **Database** | PostgreSQL, a managed database on a private network, with least-privilege roles |
 | **Files** | Course pictures are public; student-only files stay private and are never public |
 | **Integrations** | Razorpay (payments and webhooks), MSG91 (SMS and WhatsApp codes), email (login codes and receipts), video hosting for course playback |
@@ -72,7 +71,7 @@ One platform on AWS Lightsail in Mumbai, with separate staging and production en
 ## Engineering practices
 
 - **2,700+ automated tests.** A GitHub Actions pipeline runs the full suite, lint and build on every push, and fails on known-vulnerable packages.
-- **Load tested.** 90 concurrent logged-in students on staging, with every API at p95 under 145 ms and zero server errors.
+- **Load tested.** 90 concurrent logged-in students on staging, with every API action at p95 under 145 ms and no 5xx errors (a staging result).
 - **Query performance.** Database reads on the course catalogue API cut by about 96% (page 1: 41.2 ms to 1.5 ms on a 200-course test database) by replacing a joined aggregate with a subquery.
 - **Staging first.** Every change goes to staging, then production.
 - **Safe deploys.** Atomic deploys with automatic rollback.
