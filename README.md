@@ -63,7 +63,7 @@ One platform on AWS Lightsail in Mumbai, with separate staging and production en
 |---|---|
 | **Edge** | Nginx with HTTPS (Let's Encrypt), rate limits, security headers and fail2ban |
 | **Front end** | React 19, built with Vite, styled with Tailwind CSS 4, routed with React Router, served as static files |
-| **Back end** | Django 5 and Django REST Framework on Gunicorn, with JWT login (OTP) and role-based access |
+| **Back end** | Django 5 and Django REST Framework on Gunicorn, with passwordless OTP login (JWT) and role-based access across five roles: student, instructor, counselor, sales and admin |
 | **Database** | PostgreSQL, a managed database on a private network, with least-privilege roles |
 | **Files** | Course pictures are public; student-only files stay private and are never public |
 | **Integrations** | Razorpay (payments and webhooks), MSG91 (SMS and WhatsApp codes), email (login codes and receipts), video hosting for course playback |
@@ -71,7 +71,9 @@ One platform on AWS Lightsail in Mumbai, with separate staging and production en
 
 ## Engineering practices
 
-- **2,500+ automated tests.**
+- **2,700+ automated tests.** A GitHub Actions pipeline runs the full suite, lint and build on every push, and fails on known-vulnerable packages.
+- **Load tested.** 90 concurrent logged-in students on staging, with every API at p95 under 145 ms and zero server errors.
+- **Query performance.** Database reads on the course catalogue API cut by about 96% (page 1: 41.2 ms to 1.5 ms on a 200-course test database) by replacing a joined aggregate with a subquery.
 - **Staging first.** Every change goes to staging, then production.
 - **Safe deploys.** Atomic deploys with automatic rollback.
 - **Recoverable.** Nightly backups, and a restore that I have actually tested.
